@@ -1,0 +1,350 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RCinema | Your Private Cinema</title>
+
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;background:#0b0b0b;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#111;position:sticky;top:0;z-index:5;
+ padding:18px 6%;display:flex;
+ justify-content:space-between;align-items:center;
+ border-bottom:1px solid #333;gap:15px;
+}
+.logo{font-size:25px;font-weight:bold;color:#d9ad60;letter-spacing:2px}
+nav{display:flex;gap:17px;flex-wrap:wrap}
+nav a{color:#ddd;text-decoration:none;font-size:12px}
+nav a:hover{color:#d9ad60}
+.hero{
+ text-align:center;padding:65px 15px;
+ background:linear-gradient(120deg,#292015,#111,#090909);
+}
+.hero h1{font-size:40px;color:#e6bd75;margin:0}
+.hero p{color:#aaa}
+button{
+ border:0;background:#d9ad60;color:#111;
+ padding:12px 18px;border-radius:4px;
+ font-weight:bold;cursor:pointer;
+}
+button:hover{background:#f0d092}
+section{padding:38px 6%}
+h2{font-size:23px;margin:0 0 22px}
+.gold{color:#d9ad60}
+.muted{color:#aaa;font-size:13px;line-height:1.6}
+.grid{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:18px;
+}
+.movie-card{
+ background:#171717;border:1px solid #303030;
+ border-radius:8px;overflow:hidden;
+}
+.poster{
+ width:100%;height:290px;object-fit:cover;
+ display:block;background:#222;
+}
+.card-info{padding:15px}
+.card-info h3{margin:5px 0 8px}
+.tag{
+ display:inline-block;background:#d9ad60;
+ color:#111;font-size:10px;font-weight:bold;
+ padding:6px 9px;border-radius:3px;
+ letter-spacing:1px;margin-bottom:10px;
+}
+.schedule{color:#e6bd75;font-size:13px;font-weight:bold}
+.outline{
+ background:transparent;color:#d9ad60;
+ border:1px solid #d9ad60;
+}
+.outline:hover{background:#d9ad60;color:#111}
+.movie-list{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:14px;
+}
+.movie-list .poster{height:210px}
+.movie-list .card-info{padding:10px}
+.movie-list h3{font-size:14px}
+.rating{color:#e6bd75;font-weight:bold}
+#reservation{
+ text-align:center;
+ background:linear-gradient(120deg,#241b0e,#111);
+ border-top:1px solid #49391e;
+ border-bottom:1px solid #49391e;
+}
+footer{text-align:center;padding:30px;color:#888;font-size:12px}
+.modal{
+ display:none;position:fixed;inset:0;
+ z-index:10;background:#000d;
+ padding:18px;overflow:auto;
+}
+.modal-box{
+ max-width:480px;margin:35px auto;
+ padding:22px;background:#191919;
+ border:1px solid #574323;border-radius:9px;
+}
+.modal-box h2{color:#e6bd75;margin-top:15px}
+.close{
+ float:right;background:none;color:white;
+ font-size:25px;padding:0;
+}
+.option{
+ display:block;width:100%;text-align:left;
+ margin:10px 0;background:#292929;color:white;
+ border:1px solid #444;
+}
+.detail-image{
+ width:100%;height:260px;object-fit:cover;
+ border-radius:5px;
+}
+@media(max-width:650px){
+ header{padding:14px;flex-direction:column;align-items:flex-start}
+ nav{gap:14px}
+ section{padding:28px 15px}
+ .hero h1{font-size:29px}
+ .poster{height:210px}
+ .movie-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .movie-list .poster{height:180px}
+ .grid{gap:10px}
+ .card-info{padding:10px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">R<span style="color:white">CINEMA</span></div>
+ <nav>
+  <a href="#home">HOME</a>
+  <a href="#showing">SHOWING</a>
+  <a href="#movies">MOVIES</a>
+  <a href="#previous">RATINGS</a>
+  <a href="#reservation">TICKETS</a>
+ </nav>
+</header>
+
+<div class="hero" id="home">
+ <h1>WELCOME TO <span class="gold">RCINEMA</span></h1>
+ <p>Your Private Cinema. Your Movie Experience.</p>
+ <a href="#movies"><button>EXPLORE MOVIES</button></a>
+</div>
+
+<section id="showing">
+ <h2>NOW SHOWING <span class="gold">& UP NEXT</span></h2>
+ <div class="grid">
+
+  <div class="movie-card">
+   <img class="poster" src="images/now-showing.jpg" alt="Now Showing movie poster">
+   <div class="card-info">
+    <span class="tag">NOW SHOWING</span>
+    <h3>The Last Mission</h3>
+    <p class="schedule">START TIME: 7:00 PM</p>
+    <p class="muted">Action • Thriller</p>
+    <button class="outline" onclick="showDetails(0)">MOVIE DETAILS</button>
+   </div>
+  </div>
+
+  <div class="movie-card">
+   <img class="poster" src="images/up-next.jpg" alt="Up Next movie poster">
+   <div class="card-info">
+    <span class="tag">UP NEXT</span>
+    <h3>Beyond the Stars</h3>
+    <p class="schedule">START TIME: 9:00 PM</p>
+    <p class="muted">Sci-Fi • Adventure</p>
+    <button class="outline" onclick="showDetails(1)">MOVIE DETAILS</button>
+   </div>
+  </div>
+
+ </div>
+</section>
+
+<section id="movies">
+ <h2>EXPLORE <span class="gold">MOVIES</span></h2>
+ <p class="muted">Discover upcoming premieres at RCinema.</p>
+
+ <div class="movie-list">
+  <div class="movie-card">
+   <img class="poster" src="images/premiere-1.jpg" alt="Shadow House poster">
+   <div class="card-info">
+    <span class="tag">PREMIERE SOON</span>
+    <h3>Shadow House</h3>
+    <p class="muted">Horror • Mystery</p>
+   </div>
+  </div>
+
+  <div class="movie-card">
+   <img class="poster" src="images/premiere-2.jpg" alt="Golden Horizon poster">
+   <div class="card-info">
+    <span class="tag">PREMIERE SOON</span>
+    <h3>Golden Horizon</h3>
+    <p class="muted">Adventure • Drama</p>
+   </div>
+  </div>
+
+  <div class="movie-card">
+   <img class="poster" src="images/premiere-3.jpg" alt="Final Hour poster">
+   <div class="card-info">
+    <span class="tag">PREMIERE SOON</span>
+    <h3>Final Hour</h3>
+    <p class="muted">Action • Thriller</p>
+   </div>
+  </div>
+
+  <div class="movie-card">
+   <img class="poster" src="images/premiere-4.jpg" alt="Ocean Lights poster">
+   <div class="card-info">
+    <span class="tag">PREMIERE SOON</span>
+    <h3>Ocean Lights</h3>
+    <p class="muted">Romance • Drama</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="previous">
+ <h2>PREVIOUSLY <span class="gold">SHOWN</span></h2>
+ <p class="muted">Movies that have already premiered at RCinema.</p>
+
+ <div class="movie-list">
+  <div class="movie-card">
+   <img class="poster" src="images/previous-1.jpg" alt="The Journey poster">
+   <div class="card-info">
+    <h3>The Journey</h3>
+    <p class="rating">★ 9.0/10</p>
+   </div>
+  </div>
+
+  <div class="movie-card">
+   <img class="poster" src="images/previous-2.jpg" alt="Dark Secret poster">
+   <div class="card-info">
+    <h3>Dark Secret</h3>
+    <p class="rating">★ 8.5/10</p>
+   </div>
+  </div>
+
+  <div class="movie-card">
+   <img class="poster" src="images/previous-3.jpg" alt="Red Zone poster">
+   <div class="card-info">
+    <h3>Red Zone</h3>
+    <p class="rating">★ 8.0/10</p>
+   </div>
+  </div>
+
+  <div class="movie-card">
+   <img class="poster" src="images/previous-4.jpg" alt="The Deep poster">
+   <div class="card-info">
+    <h3>The Deep</h3>
+    <p class="rating">★ 8.7/10</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="reservation">
+ <h2>TICKET <span class="gold">RESERVATION</span></h2>
+ <p class="muted">Choose your movie and reserve your ticket.</p>
+ <button onclick="openReservation()">RESERVE YOUR TICKET</button>
+</section>
+
+<footer>
+ <div class="logo">RCINEMA</div>
+ <p>Your Private Cinema. Your Movie Experience.</p>
+ <p>© 2026 RCinema. All Rights Reserved.</p>
+</footer>
+
+<!-- CHOOSE MOVIE -->
+<div class="modal" id="reserveModal">
+ <div class="modal-box">
+  <button class="close" onclick="closeModal('reserveModal')">×</button>
+  <h2>CHOOSE YOUR MOVIE</h2>
+  <p class="muted">Available movie showings:</p>
+  <button class="option" onclick="showDetails(0)">
+   The Last Mission — 7:00 PM
+  </button>
+  <button class="option" onclick="showDetails(1)">
+   Beyond the Stars — 9:00 PM
+  </button>
+ </div>
+</div>
+
+<!-- MOVIE DETAILS -->
+<div class="modal" id="detailModal">
+ <div class="modal-box">
+  <button class="close" onclick="closeModal('detailModal')">×</button>
+  <img id="detailImage" class="detail-image" src="" alt="Selected movie poster">
+  <h2 id="detailTitle"></h2>
+  <p class="muted" id="detailGenre"></p>
+  <p class="muted" id="detailDescription"></p>
+  <p class="schedule" id="detailTime"></p>
+  <button style="width:100%" onclick="goToReservation()">
+   RESERVE YOUR TICKET
+  </button>
+ </div>
+</div>
+
+<script>
+const movies=[
+ {
+  title:"The Last Mission",
+  genre:"Action • Thriller",
+  time:"7:00 PM",
+  image:"images/now-showing.jpg",
+  description:"An action-packed adventure filled with danger, suspense and unexpected twists."
+ },
+ {
+  title:"Beyond the Stars",
+  genre:"Sci-Fi • Adventure",
+  time:"9:00 PM",
+  image:"images/up-next.jpg",
+  description:"An exciting journey beyond the stars, where adventure and discovery await."
+ }
+];
+
+function openReservation(){
+ document.getElementById("reserveModal").style.display="block";
+}
+
+function closeModal(id){
+ document.getElementById(id).style.display="none";
+}
+
+function showDetails(index){
+ const movie=movies[index];
+ closeModal("reserveModal");
+
+ document.getElementById("detailImage").src=movie.image;
+ document.getElementById("detailTitle").textContent=movie.title;
+ document.getElementById("detailGenre").textContent=movie.genre;
+ document.getElementById("detailDescription").textContent=movie.description;
+ document.getElementById("detailTime").textContent="START TIME: "+movie.time;
+
+ document.getElementById("detailModal").style.display="block";
+}
+
+function goToReservation(){
+ const reservationLink="PASTE_YOUR_RESERVATION_WEBSITE_LINK_HERE";
+
+ if(reservationLink==="PASTE_YOUR_RESERVATION_WEBSITE_LINK_HERE"){
+  alert("Reservation website link has not been added yet.");
+  return;
+ }
+ window.open(reservationLink,"_blank");
+}
+
+window.addEventListener("click",function(event){
+ if(event.target.classList.contains("modal")){
+  event.target.style.display="none";
+ }
+});
+</script>
+
+</body>
+</html>
