@@ -9,129 +9,187 @@
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
+
 body{
  margin:0;background:#0b0b0b;color:white;
  font-family:Arial,sans-serif;
 }
+
 header{
  background:#111;position:sticky;top:0;z-index:5;
  padding:18px 6%;display:flex;
  justify-content:space-between;align-items:center;
  border-bottom:1px solid #333;gap:15px;
 }
+
 .logo{
  font-size:25px;font-weight:bold;
  color:#d9ad60;letter-spacing:2px;
 }
+
 nav{display:flex;gap:17px;flex-wrap:wrap}
 nav a{color:#ddd;text-decoration:none;font-size:12px}
 nav a:hover{color:#d9ad60}
+
 .hero{
  text-align:center;padding:65px 15px;
  background:linear-gradient(120deg,#292015,#111,#090909);
 }
+
 .hero h1{font-size:40px;color:#e6bd75;margin:0}
 .hero p{color:#aaa}
+
 button{
  border:0;background:#d9ad60;color:#111;
  padding:12px 18px;border-radius:4px;
  font-weight:bold;cursor:pointer;
 }
+
 button:hover{background:#f0d092}
+
 section{padding:38px 6%}
 h2{font-size:23px;margin:0 0 22px}
 .gold{color:#d9ad60}
-.muted{color:#aaa;font-size:13px;line-height:1.6}
-.featured-banner{padding:20px 6%;background:#0b0b0b}
+
+.muted{
+ color:#aaa;font-size:13px;line-height:1.6;
+}
+
+.featured-banner{
+ padding:20px 6%;background:#0b0b0b;
+}
+
 .featured-banner img{
  width:100%;height:350px;object-fit:cover;
- display:block;border-radius:8px;border:1px solid #49391e;
+ display:block;border-radius:8px;
+ border:1px solid #49391e;
 }
+
 .grid{
- display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
  gap:18px;
 }
+
 .movie-card{
  background:#171717;border:1px solid #303030;
  border-radius:8px;overflow:hidden;
 }
+
 .poster{
  width:100%;height:290px;object-fit:cover;
  display:block;background:#222;
 }
+
 .card-info{padding:15px}
 .card-info h3{margin:5px 0 8px}
+
 .tag{
  display:inline-block;background:#d9ad60;color:#111;
  font-size:10px;font-weight:bold;padding:6px 9px;
- border-radius:3px;letter-spacing:1px;margin-bottom:10px;
+ border-radius:3px;letter-spacing:1px;
+ margin-bottom:10px;
 }
-.schedule{color:#e6bd75;font-size:13px;font-weight:bold}
+
+.schedule{
+ color:#e6bd75;font-size:13px;font-weight:bold;
+}
+
 .outline{
  background:transparent;color:#d9ad60;
  border:1px solid #d9ad60;
 }
+
 .outline:hover{background:#d9ad60;color:#111}
+
 .movie-list{
- display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
  gap:14px;
 }
+
 .movie-list .poster{height:210px}
 .movie-list .card-info{padding:10px}
 .movie-list h3{font-size:14px}
+
 .rating{color:#e6bd75;font-weight:bold}
-#request-movie{background:#111;padding:35px 6%}
+
+#request-movie{
+ background:#111;padding:35px 6%;
+}
+
 .request-box{
  max-width:650px;margin:auto;text-align:center;
  background:#191919;border:1px solid #49391e;
  border-radius:9px;padding:30px 20px;
 }
+
 .request-box input{
  width:100%;padding:14px;margin:8px 0;
  background:#292929;color:white;
- border:1px solid #444;border-radius:4px;outline:none;
+ border:1px solid #444;border-radius:4px;
+ outline:none;
 }
+
 .request-box input:focus{border-color:#d9ad60}
 .request-box button{width:100%;margin-top:12px}
+
 #reservation{
  text-align:center;
  background:linear-gradient(120deg,#241b0e,#111);
  border-top:1px solid #49391e;
  border-bottom:1px solid #49391e;
 }
-footer{text-align:center;padding:30px;color:#888;font-size:12px}
-.modal{
- display:none;position:fixed;inset:0;z-index:10;
- background:#000d;padding:18px;overflow:auto;
+
+footer{
+ text-align:center;padding:30px;
+ color:#888;font-size:12px;
 }
+
+.modal{
+ display:none;position:fixed;inset:0;
+ z-index:10;background:#000d;
+ padding:18px;overflow:auto;
+}
+
 .modal-box{
  max-width:480px;margin:35px auto;padding:22px;
  background:#191919;border:1px solid #574323;
  border-radius:9px;
 }
+
 .modal-box h2{color:#e6bd75;margin-top:15px}
+
 .close{
  float:right;background:none;color:white;
  font-size:25px;padding:0;
 }
+
 .option{
  display:block;width:100%;text-align:left;
  margin:10px 0;background:#292929;
  color:white;border:1px solid #444;
 }
+
 .detail-image{
- width:100%;height:260px;object-fit:cover;
- border-radius:5px;
+ width:100%;height:260px;
+ object-fit:cover;border-radius:5px;
 }
+
 @media(max-width:650px){
- header{padding:14px;flex-direction:column;align-items:flex-start}
+ header{
+  padding:14px;flex-direction:column;
+  align-items:flex-start;
+ }
  nav{gap:14px}
  section{padding:28px 15px}
  .hero h1{font-size:29px}
  .featured-banner{padding:15px}
  .featured-banner img{height:190px}
  .poster{height:210px}
- .movie-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .movie-list{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+ }
  .movie-list .poster{height:180px}
  .grid{gap:10px}
  .card-info{padding:10px}
@@ -144,6 +202,7 @@ footer{text-align:center;padding:30px;color:#888;font-size:12px}
 
 <header>
  <div class="logo">R<span style="color:white">CINEMA</span></div>
+
  <nav>
   <a href="#home">HOME</a>
   <a href="#showing">SHOWING</a>
@@ -154,55 +213,69 @@ footer{text-align:center;padding:30px;color:#888;font-size:12px}
  </nav>
 </header>
 
+<!-- HOME -->
 <div class="hero" id="home">
  <h1>WELCOME TO <span class="gold">RCINEMA</span></h1>
  <p>Your Private Cinema. Your Movie Experience.</p>
  <a href="#movies"><button>EXPLORE MOVIES</button></a>
 </div>
 
+<!-- FEATURED BANNER -->
 <section class="featured-banner">
  <img src="Picsart_26-12-31_12-48-17-576.jpg"
  alt="RCinema Featured Movie">
 </section>
 
+<!-- NOW SHOWING -->
 <section id="showing">
  <h2>NOW SHOWING <span class="gold">& UP NEXT</span></h2>
+
  <div class="grid">
 
   <div class="movie-card">
-   <img class="poster" src="0561d672d676d7ffbda700ed8ae460f6.jpg"
+   <img class="poster"
+   src="0561d672d676d7ffbda700ed8ae460f6.jpg"
    alt="A Minecraft Movie poster">
+
    <div class="card-info">
     <span class="tag">NOW SHOWING</span>
     <h3>A Minecraft Movie</h3>
     <p class="schedule">START TIME: 1:00 PM</p>
     <p class="muted">Fantasy • Adventure</p>
-    <button class="outline" onclick="showDetails(0)">MOVIE DETAILS</button>
+    <button class="outline" onclick="showDetails(0)">
+     MOVIE DETAILS
+    </button>
    </div>
   </div>
 
   <div class="movie-card">
    <img class="poster" src="images/up-next.jpg"
    alt="Up Next movie poster">
+
    <div class="card-info">
     <span class="tag">UP NEXT</span>
     <h3>N/A</h3>
     <p class="schedule">START TIME: N/A</p>
     <p class="muted">N/A • N/A</p>
-    <button class="outline" onclick="showDetails(1)">MOVIE DETAILS</button>
+    <button class="outline" onclick="showDetails(1)">
+     MOVIE DETAILS
+    </button>
    </div>
   </div>
 
  </div>
 </section>
 
+<!-- EXPLORE MOVIES -->
 <section id="movies">
  <h2>EXPLORE <span class="gold">MOVIES</span></h2>
  <p class="muted">Discover upcoming premieres at RCinema.</p>
+
  <div class="movie-list">
 
   <div class="movie-card">
-   <img class="poster" src="b1e47ed4a0980c61a9d63913873bd165.jpg" alt="Spider-Man Brand New Day poster">
+   <img class="poster" src="b1e47ed4a0980c61a9d63913873bd165.jpg"
+   alt="Spider-Man Brand New Day poster">
    <div class="card-info">
     <span class="tag">PREMIERE SOON</span>
     <h3>Spider-Man: Brand New Day</h3>
@@ -211,7 +284,8 @@ footer{text-align:center;padding:30px;color:#888;font-size:12px}
   </div>
 
   <div class="movie-card">
-   <img class="poster" src="1798658457468.jpg" alt="Me Before You poster">
+   <img class="poster" src="1798658457468.jpg"
+   alt="Me Before You poster">
    <div class="card-info">
     <span class="tag">PREMIERE SOON</span>
     <h3>Me Before You</h3>
@@ -220,7 +294,8 @@ footer{text-align:center;padding:30px;color:#888;font-size:12px}
   </div>
 
   <div class="movie-card">
-   <img class="poster" src="c7bbf1ecb2be89d0544215a4ff3e51d1.jpg" alt="Spider-Man Into the Spider-Verse poster">
+   <img class="poster" src="c7bbf1ecb2be89d0544215a4ff3e51d1.jpg"
+   alt="Spider-Man Into the Spider-Verse poster">
    <div class="card-info">
     <span class="tag">PREMIERE SOON</span>
     <h3>Spider-Man: Into The Spider-Verse</h3>
@@ -229,7 +304,8 @@ footer{text-align:center;padding:30px;color:#888;font-size:12px}
   </div>
 
   <div class="movie-card">
-   <img class="poster" src="1798658486352.jpg" alt="Now You See Me poster">
+   <img class="poster" src="1798658486352.jpg"
+   alt="Now You See Me poster">
    <div class="card-info">
     <span class="tag">PREMIERE SOON</span>
     <h3>Now You See Me</h3>
@@ -238,7 +314,8 @@ footer{text-align:center;padding:30px;color:#888;font-size:12px}
   </div>
 
   <div class="movie-card">
-   <img class="poster" src="1798658938688.jpg" alt="The Wailing poster">
+   <img class="poster" src="1798658938688.jpg"
+   alt="The Wailing poster">
    <div class="card-info">
     <span class="tag">PREMIERE SOON</span>
     <h3>The Wailing</h3>
@@ -247,7 +324,8 @@ footer{text-align:center;padding:30px;color:#888;font-size:12px}
   </div>
 
   <div class="movie-card">
-   <img class="poster" src="1798658547352.jpg" alt="Jumanji poster">
+   <img class="poster" src="1798658547352.jpg"
+   alt="Jumanji poster">
    <div class="card-info">
     <span class="tag">PREMIERE SOON</span>
     <h3>Jumanji</h3>
@@ -256,7 +334,8 @@ footer{text-align:center;padding:30px;color:#888;font-size:12px}
   </div>
 
   <div class="movie-card">
-   <img class="poster" src="b631ed97362dd37f334c4dda348f2647.jpg" alt="Evil Dead Burn poster">
+   <img class="poster" src="b631ed97362dd37f334c4dda348f2647.jpg"
+   alt="Evil Dead Burn poster">
    <div class="card-info">
     <span class="tag">PREMIERE SOON</span>
     <h3>Evil Dead Burn</h3>
@@ -265,7 +344,8 @@ footer{text-align:center;padding:30px;color:#888;font-size:12px}
   </div>
 
   <div class="movie-card">
-   <img class="poster" src="91f02e5efafd65d632aefcceed1fc327.jpg" alt="Orphan poster">
+   <img class="poster" src="91f02e5efafd65d632aefcceed1fc327.jpg"
+   alt="Orphan poster">
    <div class="card-info">
     <span class="tag">PREMIERE SOON</span>
     <h3>Orphan</h3>
@@ -276,27 +356,39 @@ footer{text-align:center;padding:30px;color:#888;font-size:12px}
  </div>
 </section>
 
+<!-- REQUEST A MOVIE -->
 <section id="request-movie">
  <div class="request-box">
   <span class="tag">YOUR VOICE MATTERS</span>
   <h2>REQUEST A <span class="gold">MOVIE</span></h2>
+
   <p class="muted">
    Can't find the movie you're looking for?
    Suggest a movie you want to watch at RCinema!
   </p>
-  <input type="text" id="movieRequest" placeholder="Enter movie title...">
-  <input type="text" id="requestName" placeholder="Your name (optional)">
+
+  <input type="text" id="movieRequest"
+  placeholder="Enter movie title...">
+
+  <input type="text" id="requestName"
+  placeholder="Your name (optional)">
+
   <button onclick="requestMovie()">SUBMIT REQUEST</button>
  </div>
 </section>
 
+<!-- PREVIOUSLY SHOWN -->
 <section id="previous">
  <h2>PREVIOUSLY <span class="gold">SHOWN</span></h2>
- <p class="muted">Movies that have already premiered at RCinema.</p>
+ <p class="muted">
+  Movies that have already premiered at RCinema.
+ </p>
+
  <div class="movie-list">
 
   <div class="movie-card">
-   <img class="poster" src="fee33f597287945671f8d33f0b35aa44.jpg" alt="The Mitchells vs The Machines poster">
+   <img class="poster" src="fee33f597287945671f8d33f0b35aa44.jpg"
+   alt="The Mitchells vs The Machines poster">
    <div class="card-info">
     <h3>The Mitchells vs. The Machines</h3>
     <p class="rating">★ 9.28/10</p>
@@ -304,7 +396,8 @@ footer{text-align:center;padding:30px;color:#888;font-size:12px}
   </div>
 
   <div class="movie-card">
-   <img class="poster" src="5f265ab5640999a8b84e8d9fafd3439a.jpg" alt="Wicked poster">
+   <img class="poster" src="5f265ab5640999a8b84e8d9fafd3439a.jpg"
+   alt="Wicked poster">
    <div class="card-info">
     <h3>Wicked</h3>
     <p class="rating">★ 9.32/10</p>
@@ -312,7 +405,8 @@ footer{text-align:center;padding:30px;color:#888;font-size:12px}
   </div>
 
   <div class="movie-card">
-   <img class="poster" src="528b9df81a70098022dbecb69d42bf15.jpg" alt="The Gray Man poster">
+   <img class="poster" src="528b9df81a70098022dbecb69d42bf15.jpg"
+   alt="The Gray Man poster">
    <div class="card-info">
     <h3>The Gray Man</h3>
     <p class="rating">★ 8.80/10</p>
@@ -320,7 +414,8 @@ footer{text-align:center;padding:30px;color:#888;font-size:12px}
   </div>
 
   <div class="movie-card">
-   <img class="poster" src="720ef70b4050ab83c7c1bde3451d5d72.jpg" alt="Glass Onion poster">
+   <img class="poster" src="720ef70b4050ab83c7c1bde3451d5d72.jpg"
+   alt="Glass Onion poster">
    <div class="card-info">
     <h3>Glass Onion</h3>
     <p class="rating">★ 8.35/10</p>
@@ -330,43 +425,69 @@ footer{text-align:center;padding:30px;color:#888;font-size:12px}
  </div>
 </section>
 
+<!-- TICKET RESERVATION -->
 <section id="reservation">
  <h2>TICKET <span class="gold">RESERVATION</span></h2>
- <p class="muted">Choose your movie and reserve your ticket.</p>
- <button onclick="openReservation()">RESERVE YOUR TICKET</button>
+ <p class="muted">
+  Choose your movie and reserve your ticket.
+ </p>
+ <button onclick="openReservation()">
+  RESERVE YOUR TICKET
+ </button>
 </section>
 
 <footer>
  <div class="logo">RCINEMA</div>
  <p>Your Private Cinema. Your Movie Experience.</p>
- <p>© 2026 RCinema. All Rights Reserved.</p>
+ <p>© 2026 RCinema. All Rights Reserved.by Ryan Gabon</p>
 </footer>
 
+<!-- CHOOSE MOVIE POPUP -->
 <div class="modal" id="reserveModal">
  <div class="modal-box">
-  <button class="close" onclick="closeModal('reserveModal')">×</button>
+
+  <button class="close"
+  onclick="closeModal('reserveModal')">×</button>
+
   <h2>CHOOSE YOUR MOVIE</h2>
   <p class="muted">Available movie showings:</p>
-  <button class="option" onclick="showDetails(0)">A Minecraft Movie - Ticket Reservation</button>
-  <button class="option" onclick="showDetails(1)">Not Available — Wait for Announcement</button>
+
+  <button class="option" onclick="showDetails(0)">
+   A Minecraft Movie - Ticket Reservation
+  </button>
+
+  <button class="option" onclick="showDetails(1)">
+   Not Available — Wait for Announcement
+  </button>
+
  </div>
 </div>
 
+<!-- MOVIE DETAILS POPUP -->
 <div class="modal" id="detailModal">
  <div class="modal-box">
-  <button class="close" onclick="closeModal('detailModal')">×</button>
-  <img id="detailImage" class="detail-image" src="" alt="Selected movie poster">
+
+  <button class="close"
+  onclick="closeModal('detailModal')">×</button>
+
+  <img id="detailImage" class="detail-image"
+  src="" alt="Selected movie poster">
+
   <h2 id="detailTitle"></h2>
   <p class="muted" id="detailGenre"></p>
   <p class="muted" id="detailDescription"></p>
   <p class="schedule" id="detailTime"></p>
-  <button id="detailReserveButton" style="width:100%" onclick="goToReservation()">
+
+  <button id="detailReserveButton"
+  style="width:100%" onclick="goToReservation()">
    RESERVE YOUR TICKET
   </button>
+
  </div>
 </div>
 
 <script>
+/* MOVIE DATA */
 const movies = [
  {
   title:"A Minecraft Movie",
@@ -386,16 +507,20 @@ const movies = [
  }
 ];
 
+/* OPEN RESERVATION */
 function openReservation(){
  document.getElementById("reserveModal").style.display="block";
 }
 
+/* CLOSE POPUP */
 function closeModal(id){
  document.getElementById(id).style.display="none";
 }
 
+/* MOVIE DETAILS */
 function showDetails(index){
  const movie=movies[index];
+
  closeModal("reserveModal");
 
  if(!movie.available){
@@ -408,16 +533,19 @@ function showDetails(index){
  document.getElementById("detailGenre").textContent=movie.genre;
  document.getElementById("detailDescription").textContent=movie.description;
  document.getElementById("detailTime").textContent="START TIME: "+movie.time;
+
  document.getElementById("detailModal").style.display="block";
 }
 
-/* GOOGLE SITES RESERVATION PAGE */
+/* GOOGLE FORMS TICKET RESERVATION */
 function goToReservation(){
- const reservationLink="https://sites.google.com/view/rcinema/home";
+ const reservationLink=
+ "https://docs.google.com/forms/d/e/1FAIpQLScR8M1BG-kit_A1MT-gYnIzq4stVpcAmikhpxm0_gFQu2CpvQ/viewform?usp=header";
+
  window.open(reservationLink,"_blank");
 }
 
-/* MOVIE REQUEST EMAIL */
+/* REQUEST A MOVIE EMAIL */
 function requestMovie(){
  const movie=document.getElementById("movieRequest").value.trim();
  const name=document.getElementById("requestName").value.trim();
@@ -438,12 +566,14 @@ function requestMovie(){
   "&body="+body;
 }
 
+/* CLOSE MODAL OUTSIDE */
 window.addEventListener("click",function(event){
  if(event.target.classList.contains("modal")){
   event.target.style.display="none";
  }
 });
 
+/* CLOSE MODAL WITH ESC */
 window.addEventListener("keydown",function(event){
  if(event.key==="Escape"){
   document.querySelectorAll(".modal").forEach(function(modal){
