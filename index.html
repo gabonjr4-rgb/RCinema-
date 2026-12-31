@@ -191,7 +191,7 @@ footer{text-align:center;padding:30px;color:#888;font-size:12px}
 
 <!-- FEATURED CINEMA BANNER -->
 <section class="featured-banner">
-  <img src="images/featured.jpg" alt="RCinema Featured Movie">
+  <img src="Picsart_26-12-31_12-48-17-576.jpg" alt="RCinema Featured Movie">
 </section>
  
 <section id="showing">
@@ -199,12 +199,12 @@ footer{text-align:center;padding:30px;color:#888;font-size:12px}
  <div class="grid">
 
   <div class="movie-card">
-   <img class="poster" src="images/now-showing.jpg" alt="Now Showing movie poster">
+   <img class="poster" src="0561d672d676d7ffbda700ed8ae460f6.jpg" alt="Now Showing movie poster">
    <div class="card-info">
     <span class="tag">NOW SHOWING</span>
-    <h3>N/A</h3>
-    <p class="schedule">START TIME: N/A </p>
-    <p class="muted">N/A • N/A</p>
+    <h3>Minecraft Movie</h3>
+    <p class="schedule">START TIME: 1:00PM </p>
+    <p class="muted">Fantasy • Adventure</p>
     <button class="outline" onclick="showDetails(0)">MOVIE DETAILS</button>
    </div>
   </div>
@@ -237,14 +237,7 @@ footer{text-align:center;padding:30px;color:#888;font-size:12px}
    </div>
   </div>
 
-  <div class="movie-card">
-   <img class="poster" src="0561d672d676d7ffbda700ed8ae460f6.jpg" alt="Minecraft poster">
-   <div class="card-info">
-    <span class="tag">PREMIERE SOON</span>
-    <h3>A Minecraft Movie</h3>
-    <p class="muted">Fantasy • Adventure</p>
-   </div>
-  </div>
+  
 
   <div class="movie-card">
    <img class="poster" src="1798658457468.jpg" alt="Me Before You poster">
@@ -368,7 +361,7 @@ footer{text-align:center;padding:30px;color:#888;font-size:12px}
   <h2>CHOOSE YOUR MOVIE</h2>
   <p class="muted">Available movie showings:</p>
   <button class="option" onclick="showDetails(0)">
-   Not Available - Wait for Announcement 
+   A Minecraft Movie - Ticket Reservation 
   </button>
   <button class="option" onclick="showDetails(1)">
    Not Available — Wait for Announcement 
@@ -394,11 +387,11 @@ footer{text-align:center;padding:30px;color:#888;font-size:12px}
 <script>
 const movies=[
  {
-  title:"N/A",
-  genre:" • ",
-  time:"",
-  image:"images/now-showing.jpg",
-  description:"."
+  title:"A Minecraft Movie",
+  genre:"Fantasy",
+  time:"1:00PM",
+  image:"0561d672d676d7ffbda700ed8ae460f6.jpg",
+  description:"A Video game turn into a Real World"
  },
  {
   title:"N/A",
@@ -453,8 +446,8 @@ function showDetails(index){
 function goToReservation(){
  const reservationLink="PASTE_YOUR_RESERVATION_WEBSITE_LINK_HERE";
 
- if(reservationLink==="PASTE_YOUR_RESERVATION_WEBSITE_LINK_HERE"){
-  alert("Reservation website link has not been added yet.");
+ if(reservationLink==="https://sites.google.com/view/rcinema/home"){
+  alert("Reservation website link.");
   return;
  }
  window.open(reservationLink,"_blank");
