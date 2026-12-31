@@ -34,6 +34,25 @@ button{
  padding:12px 18px;border-radius:4px;
  font-weight:bold;cursor:pointer;
 }
+.featured-banner{
+ padding:20px 6%;
+ background:#0b0b0b;
+}
+.featured-banner img{
+ width:100%;
+ height:350px;
+ object-fit:cover;
+ display:block;
+ border-radius:8px;
+ border:1px solid #49391e;
+}
+@media(max-width:650px){
+ .featured-banner{
+  padding:15px;
+ }
+ .featured-banner img{
+  height:190px;
+ }
 button:hover{background:#f0d092}
 section{padding:38px 6%}
 h2{font-size:23px;margin:0 0 22px}
@@ -115,6 +134,39 @@ footer{text-align:center;padding:30px;color:#888;font-size:12px}
  .grid{gap:10px}
  .card-info{padding:10px}
 }
+#request-movie{
+ background:#111;
+ padding:35px 6%;
+}
+.request-box{
+ max-width:650px;
+ margin:auto;
+ text-align:center;
+ background:#191919;
+ border:1px solid #49391e;
+ border-radius:9px;
+ padding:30px 20px;
+}
+.request-box input{
+ width:100%;
+ padding:14px;
+ margin:8px 0;
+ background:#292929;
+ color:white;
+ border:1px solid #444;
+ border-radius:4px;
+ outline:none;
+}
+.request-box input:focus{
+ border-color:#d9ad60;
+}
+.request-box button{
+ width:100%;
+ margin-top:12px;
+}
+@media(max-width:650px){
+ #request-movie{padding:28px 15px}
+}
 </style>
 </head>
 
@@ -137,6 +189,11 @@ footer{text-align:center;padding:30px;color:#888;font-size:12px}
  <a href="#movies"><button>EXPLORE MOVIES</button></a>
 </div>
 
+<!-- FEATURED CINEMA BANNER -->
+<section class="featured-banner">
+  <img src="images/featured.jpg" alt="RCinema Featured Movie">
+</section>
+ 
 <section id="showing">
  <h2>NOW SHOWING <span class="gold">& UP NEXT</span></h2>
  <div class="grid">
@@ -350,8 +407,28 @@ const movies=[
   image:"images/up-next.jpg",
   description:"."
  }
-];
 
+
+function requestMovie(){
+ const movie = document.getElementById("movieRequest").value.trim();
+ const name = document.getElementById("requestName").value.trim();
+
+ if(!movie){
+  alert("Please enter a movie title.");
+  return;
+ }
+
+ const subject = encodeURIComponent("RCinema Movie Request");
+ const body = encodeURIComponent(
+  "Movie Requested: " + movie +
+  "\nRequested by: " + (name || "Anonymous")
+ );
+
+ window.location.href =
+  "mailto:YOUR_EMAIL_HERE?subject=" + subject +
+  "&body=" + body;
+}
+ 
 function openReservation(){
  document.getElementById("reserveModal").style.display="block";
 }
