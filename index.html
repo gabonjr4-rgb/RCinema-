@@ -880,7 +880,7 @@ function showDetails(index){
 
  if(!movie.available){
 
-  alert("This movie is not available yet. Please wait for an announcement!");
+  alert(" ");
 
   return;
 
@@ -896,7 +896,20 @@ function showDetails(index){
 
  document.getElementById("detailTime").textContent="START TIME: "+movie.time;
 
- document.getElementById("detailModal").style.display="block";
+ document.getElementById("detailModal").style.display="block"
+
+ 
+ document.getElementById("1798658457468.jpg").src=movie.image;
+
+ document.getElementById("Me Before You").textContent=movie.title;
+
+ document.getElementById("Romance • Drama").textContent=movie.genre;
+
+ document.getElementById("A Man and Woman loving together but there's a plot wist.").textContent=movie.description;
+
+ document.getElementById("1:30 PM | January 2, 2027").textContent="1:30PM Jan. 1, 2027 "+movie.time;
+
+ document.getElementById("detailModal").style.display="block"
 
 }
 
@@ -906,9 +919,16 @@ function showDetails(index){
 function goToReservation(){
 
  const reservationLink =
- "https://docs.google.com/forms/d/e/1FAIpQLScR8M1BG-kit_A1MT-gYnIzq4stVpcAmikhpxm0_gFQu2CpvQ/viewform?usp=header";
+ " ";
 
  window.open(reservationLink,"_blank");
+
+ function goToReservation(){
+
+ const reservationLink =
+ "https://docs.google.com/forms/d/e/1FAIpQLScR8M1BG-kit_A1MT-gYnIzq4stVpcAmikhpxm0_gFQu2CpvQ/viewform?usp=header";
+
+ window.open(reservationLink,"https://docs.google.com/forms/d/e/1FAIpQLScR8M1BG-kit_A1MT-gYnIzq4stVpcAmikhpxm0_gFQu2CpvQ/viewform?usp=header");
 
 }
 
