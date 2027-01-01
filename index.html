@@ -445,29 +445,29 @@ footer{
 
 </section>
 
-<!-- NOW SHOWING & UP NEXT -->
+<!-- UP NEXT -->
 
 <section id="showing">
 
- <h2>NOW SHOWING <span class="gold">& UP NEXT</span></h2>
+ <h2>Up Next <span class="gold">& UP NEXT</span></h2>
 
  <div class="grid">
 
-  <!-- NOW SHOWING -->
+  <!-- Up Next -->
 
   <div class="movie-card">
 
    <img class="poster"
-   src="Picsart_26-12-31_16-13-28-172.jpg"
-   alt="Now Showing poster">
+   src="1798658547352.jpg"
+   alt="Up Next poster">
 
    <div class="card-info">
 
-    <span class="tag">NOW SHOWING</span>
+    <span class="tag">Up Next</span>
 
-    <h3>Coming Soon</h3>
+    <h3>Jumanji: Welcome to the Jungle</h3>
 
-    <p class="schedule">START TIME: N/A</p>
+    <p class="schedule">START TIME: 8:00AM | January 2, 2027</p>
 
     <p class="muted">Please wait for the announcement.</p>
 
@@ -500,7 +500,7 @@ footer{
 
     <h3>Me Before You</h3>
 
-    <p class="schedule">START TIME: 1:30 PM | January 1, 2027</p>
+    <p class="schedule">START TIME: 1:30 PM | January 2, 2027</p>
 
     <p class="muted">Get ready for the next RCinema movie!</p>
 
@@ -734,13 +734,14 @@ footer{
 
   <p class="muted">Available movie showings:</p>
 
-  <button class="option" disabled>
-   Coming Soon - Wait for Announcement
+  <button class="option"
+  onclick="goToReservation()">
+   Jumanji - Reserve a Ticket  
   </button>
 
   <button class="option"
   onclick="goToReservation()">
-   Me Before You - Reserve Ticket
+   Me Before You - Reserve a Ticket
   </button>
 
  </div>
@@ -784,18 +785,18 @@ footer{
 const movies = [
 
  {
-  title:"Coming Soon",
-  genre:"Not Announced",
+  title:"Jumanji: Welcome to the Jungle",
+  genre:"Romance • Drama",
   time:"Not Announced",
-  image:"Picsart_26-12-31_16-13-28-172.jpg",
-  description:"Please stay tuned for the next RCinema movie announcement.",
-  available:false
+  image:"1798658547352.jpg",
+  description:"A Jurassic world turn into a real world!.",
+  available:true
  },
 
  {
   title:"Me Before You",
   genre:"Romance • Drama",
-  time:"1:30 PM | January 1, 2027",
+  time:"1:30 PM | January 2, 2027",
   image:"1798658457468.jpg",
   description:"A romantic drama about an unexpected connection that changes two lives.",
   available:true
@@ -949,7 +950,7 @@ function showDetails(index){
 
  reserveButton.textContent = movie.available
   ? "RESERVE YOUR TICKET"
-  : "RESERVATION NOT AVAILABLE";
+  : "RESERVE YOUR TICKET";
 
  closeModal("reserveModal");
 
