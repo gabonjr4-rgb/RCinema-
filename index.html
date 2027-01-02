@@ -4,11 +4,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0b0b">
+
 <title>RCinema | Your Private Cinema</title>
 
 <style>
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+
+html{
+scroll-behavior:smooth;
+scroll-padding-top:85px;
+}
 
 body{
 margin:0;
@@ -16,6 +22,10 @@ background:#0b0b0b;
 color:white;
 font-family:Arial,sans-serif;
 }
+
+button,a{font-family:inherit}
+
+button{cursor:pointer}
 
 header{
 background:#111;
@@ -35,6 +45,7 @@ font-size:25px;
 font-weight:bold;
 color:#d9ad60;
 letter-spacing:2px;
+white-space:nowrap;
 }
 
 nav{
@@ -47,9 +58,11 @@ nav a{
 color:#ddd;
 text-decoration:none;
 font-size:12px;
+transition:.2s;
 }
 
-nav a:hover{color:#d9ad60}
+nav a:hover,
+nav a:focus{color:#d9ad60}
 
 .hero{
 text-align:center;
@@ -72,10 +85,17 @@ color:#111;
 padding:12px 18px;
 border-radius:4px;
 font-weight:bold;
-cursor:pointer;
+transition:.2s;
 }
 
 button:hover{background:#f0d092}
+
+button:focus-visible,
+a:focus-visible,
+.movie-card:focus-visible{
+outline:2px solid #f0d092;
+outline-offset:3px;
+}
 
 button:disabled{
 opacity:.45;
@@ -159,16 +179,17 @@ justify-content:center;
 gap:9px;
 }
 
-.slider-dots span{
-width:9px;
-height:9px;
+.slider-dots button{
+width:10px;
+height:10px;
+padding:0;
 background:#888;
 border-radius:50%;
-cursor:pointer;
 }
 
-.slider-dots span.active{
+.slider-dots button.active{
 background:#d9ad60;
+transform:scale(1.2);
 }
 
 /* MOVIES */
@@ -185,6 +206,12 @@ border:1px solid #303030;
 border-radius:8px;
 overflow:hidden;
 cursor:pointer;
+transition:border-color .2s,transform .2s;
+}
+
+.movie-card:hover{
+border-color:#d9ad60;
+transform:translateY(-3px);
 }
 
 .poster{
@@ -197,7 +224,12 @@ background:#222;
 
 .card-info{padding:15px}
 
-.card-info h3{margin:5px 0 8px}
+.card-info h3{
+margin:5px 0 8px;
+cursor:pointer;
+}
+
+.card-info h3:hover{color:#d9ad60}
 
 .tag{
 display:inline-block;
@@ -235,7 +267,9 @@ gap:14px;
 }
 
 .movie-list .poster{height:210px}
+
 .movie-list .card-info{padding:10px}
+
 .movie-list h3{font-size:14px}
 
 .rating{
@@ -243,9 +277,15 @@ color:#e6bd75;
 font-weight:bold;
 }
 
-.movie-card:hover{
-border-color:#d9ad60;
+/* BUTTON GROUP */
+
+.card-buttons{
+display:grid;
+gap:9px;
+margin-top:12px;
 }
+
+.card-buttons button{width:100%}
 
 /* REQUEST */
 
@@ -312,6 +352,8 @@ padding:18px;
 overflow:auto;
 }
 
+.modal.show{display:block}
+
 .modal-box{
 max-width:480px;
 margin:35px auto;
@@ -319,6 +361,12 @@ padding:22px;
 background:#191919;
 border:1px solid #574323;
 border-radius:9px;
+animation:popup .2s ease;
+}
+
+@keyframes popup{
+from{opacity:0;transform:translateY(10px)}
+to{opacity:1;transform:translateY(0)}
 }
 
 .modal-box h2{
@@ -331,7 +379,12 @@ float:right;
 background:none;
 color:white;
 font-size:25px;
-padding:0;
+padding:0 5px;
+}
+
+.close:hover{
+background:#333;
+color:#d9ad60;
 }
 
 .option{
@@ -349,6 +402,13 @@ background:#d9ad60;
 color:#111;
 }
 
+.option small{
+display:block;
+margin-top:5px;
+opacity:.7;
+font-weight:normal;
+}
+
 .detail-image{
 width:100%;
 height:260px;
@@ -356,6 +416,24 @@ object-fit:contain;
 background:#111;
 border-radius:5px;
 }
+
+.modal-actions{
+display:grid;
+gap:10px;
+margin-top:18px;
+}
+
+.modal-actions button{width:100%}
+
+.empty-message{
+padding:15px;
+background:#252525;
+border-radius:5px;
+color:#aaa;
+font-size:13px;
+}
+
+/* MOBILE */
 
 @media(max-width:650px){
 
@@ -389,12 +467,15 @@ grid-template-columns:repeat(2,minmax(0,1fr));
 
 #request-movie{padding:28px 15px}
 
+.modal-box{margin:15px auto}
+
 }
 
 @media(prefers-reduced-motion:reduce){
+*{scroll-behavior:auto!important;animation:none!important}
 .slides{transition:none}
-html{scroll-behavior:auto}
 }
+
 </style>
 </head>
 
@@ -403,7 +484,10 @@ html{scroll-behavior:auto}
 <!-- HEADER -->
 
 <header>
-<div class="logo">R<span style="color:white">CINEMA</span></div>
+
+<div class="logo">
+R<span style="color:white">CINEMA</span>
+</div>
 
 <nav>
 <a href="#home">HOME</a>
@@ -413,16 +497,21 @@ html{scroll-behavior:auto}
 <a href="#previous">RATINGS</a>
 <a href="#reservation">TICKETS</a>
 </nav>
+
 </header>
 
 <!-- HOME -->
 
 <div class="hero" id="home">
+
 <h1>WELCOME TO <span class="gold">RCINEMA</span></h1>
+
 <p>Your Private Cinema. Your Movie Experience.</p>
+
 <a href="#movies">
 <button>EXPLORE MOVIES</button>
 </a>
+
 </div>
 
 <!-- FEATURED SLIDER -->
@@ -450,14 +539,20 @@ onclick="moveSlide(1)"
 aria-label="Next banner">❯</button>
 
 <div class="slider-dots">
-<span onclick="currentSlide(0)"></span>
-<span onclick="currentSlide(1)"></span>
+
+<button onclick="currentSlide(0)"
+aria-label="Show first banner"></button>
+
+<button onclick="currentSlide(1)"
+aria-label="Show second banner"></button>
+
 </div>
 
 </div>
+
 </section>
 
-<!-- NOW SHOWING & UP NEXT -->
+<!-- NOW SHOWING AND UP NEXT -->
 
 <section id="showing">
 
@@ -465,75 +560,84 @@ aria-label="Next banner">❯</button>
 
 <div class="grid">
 
-<!-- NOW SHOWING: ME BEFORE YOU -->
+<!-- NOW SHOWING -->
 
-<div class="movie-card">
+<div class="movie-card"
+onclick="showDetails(0)"
+role="button"
+tabindex="0"
+onkeydown="cardKey(event,0)">
 
 <img class="poster"
 src="Picsart_26-12-31_16-13-28-172.jpg"
-alt="Now Showing poster"
-onclick="showDetails(0)">
+alt="RCinema current showing">
 
 <div class="card-info">
 
 <span class="tag">NOW SHOWING</span>
 
-<h3 onclick="showDetails(0)">Evil Dead Burn | Premier Soon</h3>
+<h3>No Current Showing</h3>
 
-<p class="schedule">START TIME: Now Announced</p>
+<p class="schedule">STATUS: WAITING FOR SHOWTIME</p>
 
 <p class="muted">
-Wait until 8:30.
+Stay tuned for the next RCinema movie announcement.
 </p>
 
 <button class="outline"
-onclick="showDetails(0)"
+onclick="event.stopPropagation();showDetails(0)"
 style="width:100%">
 MOVIE DETAILS
 </button>
 
-<button class="outline"
-onclick="watchOnline()"
-style="width:100%;margin-top:10px">
-WATCH ONLINE
-</button>
-
 </div>
 </div>
 
-<!-- UP NEXT: EVIL DEAD BURN -->
+<!-- UP NEXT -->
 
-<div class="movie-card">
+<div class="movie-card"
+onclick="showDetails(1)"
+role="button"
+tabindex="0"
+onkeydown="cardKey(event,1)">
 
 <img class="poster"
 src="b631ed97362dd37f334c4dda348f2647.jpg"
-alt="Evil Dead Burn poster"
-onclick="showDetails(1)">
+alt="Evil Dead Burn poster">
 
 <div class="card-info">
 
 <span class="tag">UP NEXT</span>
 
-<h3 onclick="showDetails(1)">Evil Dead Burn</h3>
+<h3>Evil Dead Burn</h3>
 
 <p class="schedule">
-START TIME: 8:30 PM | January 2, 2027
+START TIME: 8:30 PM | JANUARY 2, 2027
 </p>
 
 <p class="muted">
 Get ready for the next terrifying RCinema experience!
 </p>
 
+<div class="card-buttons">
+
 <button class="outline"
-onclick="showDetails(1)"
-style="width:100%">
+onclick="event.stopPropagation();showDetails(1)">
 MOVIE DETAILS
 </button>
 
+<button
+onclick="event.stopPropagation();reserveMovie(1)">
+RESERVE YOUR TICKET
+</button>
+
+</div>
+
 </div>
 </div>
 
 </div>
+
 </section>
 
 <!-- EXPLORE MOVIES -->
@@ -548,62 +652,98 @@ Discover upcoming premieres at RCinema.
 
 <div class="movie-list">
 
-<div class="movie-card" onclick="showDetails(2)">
+<div class="movie-card"
+onclick="showDetails(2)"
+role="button"
+tabindex="0"
+onkeydown="cardKey(event,2)">
+
 <img class="poster"
 src="b1e47ed4a0980c61a9d63913873bd165.jpg"
 alt="Spider-Man Brand New Day poster">
+
 <div class="card-info">
 <span class="tag">PREMIERE SOON</span>
 <h3>Spider-Man: Brand New Day</h3>
 <p class="muted">Action • Fiction</p>
 </div>
+
 </div>
 
-<div class="movie-card" onclick="showDetails(3)">
+<div class="movie-card"
+onclick="showDetails(3)"
+role="button"
+tabindex="0"
+onkeydown="cardKey(event,3)">
+
 <img class="poster"
 src="c7bbf1ecb2be89d0544215a4ff3e51d1.jpg"
 alt="Spider-Man Into the Spider-Verse poster">
+
 <div class="card-info">
 <span class="tag">PREMIERE SOON</span>
 <h3>Spider-Man: Into The Spider-Verse</h3>
 <p class="muted">Action • Animation</p>
 </div>
+
 </div>
 
-<div class="movie-card" onclick="showDetails(4)">
+<div class="movie-card"
+onclick="showDetails(4)"
+role="button"
+tabindex="0"
+onkeydown="cardKey(event,4)">
+
 <img class="poster"
 src="8585efc19676e5f59ef28c0b33802967.jpg"
 alt="The Nun poster">
+
 <div class="card-info">
 <span class="tag">PREMIERE SOON</span>
 <h3>The Nun</h3>
 <p class="muted">Horror • Suspense</p>
 </div>
+
 </div>
 
-<div class="movie-card" onclick="showDetails(5)">
+<div class="movie-card"
+onclick="showDetails(5)"
+role="button"
+tabindex="0"
+onkeydown="cardKey(event,5)">
+
 <img class="poster"
 src="1ea119c4d160612f20b67316523f29aa.jpg"
 alt="Infiesto poster">
+
 <div class="card-info">
 <span class="tag">PREMIERE SOON</span>
 <h3>Infiesto</h3>
 <p class="muted">Thriller • Crime</p>
 </div>
+
 </div>
 
-<div class="movie-card" onclick="showDetails(6)">
+<div class="movie-card"
+onclick="showDetails(6)"
+role="button"
+tabindex="0"
+onkeydown="cardKey(event,6)">
+
 <img class="poster"
 src="91f02e5efafd65d632aefcceed1fc327.jpg"
 alt="Orphan poster">
+
 <div class="card-info">
 <span class="tag">PREMIERE SOON</span>
 <h3>Orphan</h3>
 <p class="muted">Thriller • Crime</p>
 </div>
+
 </div>
 
 </div>
+
 </section>
 
 <!-- REQUEST A MOVIE -->
@@ -623,17 +763,20 @@ Suggest a movie you want to watch at RCinema!
 
 <input type="text"
 id="movieRequest"
-placeholder="Enter movie title...">
+placeholder="Enter movie title..."
+maxlength="120">
 
 <input type="text"
 id="requestName"
-placeholder="Your name (optional)">
+placeholder="Your name (optional)"
+maxlength="60">
 
 <button onclick="requestMovie()">
 SUBMIT REQUEST
 </button>
 
 </div>
+
 </section>
 
 <!-- PREVIOUSLY SHOWN -->
@@ -648,47 +791,76 @@ Movies that have already premiered at RCinema.
 
 <div class="movie-list">
 
-<div class="movie-card" onclick="showDetails(7)">
+<div class="movie-card"
+onclick="showDetails(7)"
+role="button"
+tabindex="0"
+onkeydown="cardKey(event,7)">
+
 <img class="poster"
 src="fee33f597287945671f8d33f0b35aa44.jpg"
 alt="The Mitchells vs The Machines poster">
+
 <div class="card-info">
 <h3>The Mitchells vs. The Machines</h3>
 <p class="rating">★ 9.28/10</p>
 </div>
+
 </div>
 
-<div class="movie-card" onclick="showDetails(8)">
+<div class="movie-card"
+onclick="showDetails(8)"
+role="button"
+tabindex="0"
+onkeydown="cardKey(event,8)">
+
 <img class="poster"
 src="5f265ab5640999a8b84e8d9fafd3439a.jpg"
 alt="Wicked poster">
+
 <div class="card-info">
 <h3>Wicked</h3>
 <p class="rating">★ 9.32/10</p>
 </div>
+
 </div>
 
-<div class="movie-card" onclick="showDetails(9)">
+<div class="movie-card"
+onclick="showDetails(9)"
+role="button"
+tabindex="0"
+onkeydown="cardKey(event,9)">
+
 <img class="poster"
 src="0561d672d676d7ffbda700ed8ae460f6.jpg"
 alt="Minecraft poster">
+
 <div class="card-info">
 <h3>A Minecraft Movie</h3>
 <p class="rating">★ 9.24/10</p>
 </div>
+
 </div>
 
-<div class="movie-card" onclick="showDetails(10)">
+<div class="movie-card"
+onclick="showDetails(10)"
+role="button"
+tabindex="0"
+onkeydown="cardKey(event,10)">
+
 <img class="poster"
 src="1798658457468.jpg"
 alt="Me Before You poster">
+
 <div class="card-info">
 <h3>Me Before You</h3>
 <p class="rating">★ 9.42/10</p>
 </div>
+
 </div>
 
 </div>
+
 </section>
 
 <!-- TICKET RESERVATION -->
@@ -719,40 +891,45 @@ RESERVE YOUR TICKET
 
 </footer>
 
-<!-- CHOOSE MOVIE POPUP -->
+<!-- RESERVATION POPUP -->
 
-<div class="modal" id="reserveModal">
+<div class="modal"
+id="reserveModal"
+role="dialog"
+aria-modal="true"
+aria-labelledby="reserveTitle">
 
 <div class="modal-box">
 
 <button class="close"
-onclick="closeModal('reserveModal')">×</button>
+onclick="closeModal('reserveModal')"
+aria-label="Close">×</button>
 
-<h2>CHOOSE YOUR MOVIE</h2>
+<h2 id="reserveTitle">CHOOSE YOUR MOVIE</h2>
 
-<p class="muted">Available movie showings:</p>
+<p class="muted">
+Select an available movie to continue your reservation.
+</p>
 
-<button class="option"
-onclick="goToReservation('Me Before You')">
-There's no showing movie.
-</button>
-
-<button class="option"
-onclick="goToReservation('Evil Dead Burn')">
-Evil Dead Burn — UP NEXT
-</button>
+<div id="reservationOptions"></div>
 
 </div>
+
 </div>
 
 <!-- MOVIE DETAILS POPUP -->
 
-<div class="modal" id="detailModal">
+<div class="modal"
+id="detailModal"
+role="dialog"
+aria-modal="true"
+aria-labelledby="detailTitle">
 
 <div class="modal-box">
 
 <button class="close"
-onclick="closeModal('detailModal')">×</button>
+onclick="closeModal('detailModal')"
+aria-label="Close">×</button>
 
 <img id="detailImage"
 class="detail-image"
@@ -767,28 +944,39 @@ alt="Selected movie poster">
 
 <p class="schedule" id="detailTime"></p>
 
+<div class="modal-actions">
+
 <button id="detailReserveButton"
-style="width:100%"
-onclick="goToReservation()">
+onclick="reserveSelectedMovie()">
 RESERVE YOUR TICKET
 </button>
 
+<button class="outline"
+onclick="closeModal('detailModal')">
+CLOSE DETAILS
+</button>
+
 </div>
+
+</div>
+
 </div>
 
 <script>
 
-/* MOVIE DATA */
+/* =========================
+   MOVIE DATA
+========================= */
 
 const movies = [
 
 {
-title:"Coming Soon",
+title:"No Current Showing",
 genre:"Not Announced",
-time:"Not Announced",
+time:"WAITING FOR SHOWTIME",
 image:"Picsart_26-12-31_16-13-28-172.jpg",
-description:"Wait For Announcement.",
-available:true
+description:"There is currently no movie showing. Please check the upcoming movie schedule.",
+available:false
 },
 
 {
@@ -871,7 +1059,7 @@ genre:"Adventure • Comedy",
 time:"PREVIOUSLY SHOWN",
 image:"0561d672d676d7ffbda700ed8ae460f6.jpg",
 description:"An adventure inside the world of Minecraft.",
-rating:"8.24/10",
+rating:"9.24/10",
 available:false
 },
 
@@ -880,31 +1068,59 @@ title:"Me Before You",
 genre:"Romance • Drama",
 time:"PREVIOUSLY SHOWN",
 image:"1798658457468.jpg",
-description:"A man and woamn loving together but theres a plot wist.",
+description:"A moving romantic drama about an unexpected relationship that changes two lives.",
 rating:"9.42/10",
 available:false
+}
 
 ];
 
-/* FEATURED SLIDER */
+/* =========================
+   CONFIGURATION
+========================= */
 
-let slideIndex=0;
+// Put your actual legal streaming URL here.
+// Leave empty if no watch link is available.
+
+const watchOnlineLink = "";
+
+// Your Google Forms reservation URL.
+
+const reservationLink =
+"https://docs.google.com/forms/d/e/1FAIpQLScR8M1BG-kit_A1MT-gYnIzq4stVpcAmikhpxm0_gFQu2CpvQ/viewform?usp=header";
+
+// Your email for movie requests.
+
+const requestEmail = "gabonjr4@gmail.com";
+
+let selectedMovieIndex = null;
+
+/* =========================
+   FEATURED SLIDER
+========================= */
+
+let slideIndex = 0;
 let autoSlideTimer;
 
-const slider=document.getElementById("featuredSlider");
-const slides=document.querySelector(".slides");
-const slideImages=document.querySelectorAll(".slides img");
-const dots=document.querySelectorAll(".slider-dots span");
+const slider = document.getElementById("featuredSlider");
+const slides = document.querySelector(".slides");
+const slideImages = document.querySelectorAll(".slides img");
+const dots = document.querySelectorAll(".slider-dots button");
 
-const totalSlides=slideImages.length;
+const totalSlides = slideImages.length;
 
 function updateSlide(){
 
-slides.style.transform=
-"translateX(-"+(slideIndex*100)+"%)";
+slides.style.transform =
+"translateX(-" + (slideIndex * 100) + "%)";
 
 dots.forEach((dot,index)=>{
-dot.classList.toggle("active",index===slideIndex);
+
+dot.classList.toggle(
+"active",
+index === slideIndex
+);
+
 });
 
 }
@@ -913,9 +1129,14 @@ function startAutoSlide(){
 
 clearInterval(autoSlideTimer);
 
-autoSlideTimer=setInterval(()=>{
+if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+return;
+}
 
-slideIndex=(slideIndex+1)%totalSlides;
+autoSlideTimer = setInterval(()=>{
+
+slideIndex = (slideIndex + 1) % totalSlides;
+
 updateSlide();
 
 },4000);
@@ -924,8 +1145,8 @@ updateSlide();
 
 function moveSlide(direction){
 
-slideIndex=
-(slideIndex+direction+totalSlides)%totalSlides;
+slideIndex =
+(slideIndex + direction + totalSlides) % totalSlides;
 
 updateSlide();
 startAutoSlide();
@@ -934,9 +1155,10 @@ startAutoSlide();
 
 function currentSlide(index){
 
-if(index<0||index>=totalSlides)return;
+if(index < 0 || index >= totalSlides)return;
 
-slideIndex=index;
+slideIndex = index;
+
 updateSlide();
 startAutoSlide();
 
@@ -944,28 +1166,23 @@ startAutoSlide();
 
 /* SWIPE SUPPORT */
 
-let touchStartX=0;
-let touchEndX=0;
+let touchStartX = 0;
 
 slider.addEventListener("touchstart",function(event){
 
-touchStartX=event.changedTouches[0].screenX;
+touchStartX = event.changedTouches[0].screenX;
 
 },{passive:true});
 
 slider.addEventListener("touchend",function(event){
 
-touchEndX=event.changedTouches[0].screenX;
+const touchEndX = event.changedTouches[0].screenX;
 
-const difference=touchStartX-touchEndX;
+const difference = touchStartX - touchEndX;
 
-if(Math.abs(difference)>40){
+if(Math.abs(difference) > 40){
 
-if(difference>0){
-moveSlide(1);
-}else{
-moveSlide(-1);
-}
+moveSlide(difference > 0 ? 1 : -1);
 
 }
 
@@ -974,149 +1191,72 @@ moveSlide(-1);
 updateSlide();
 startAutoSlide();
 
-/* WATCH ONLINE */
+/* =========================
+   KEYBOARD MOVIE CARDS
+========================= */
+
+function cardKey(event,index){
+
+if(event.key === "Enter" || event.key === " "){
+
+event.preventDefault();
+
+showDetails(index);
+
+}
+
+}
+
+/* =========================
+   WATCH ONLINE
+========================= */
 
 function watchOnline(){
 
-const youtubeLink=
-"YouTube_Link";
+if(!watchOnlineLink){
 
-window.open(youtubeLink,"_blank","noopener,noreferrer");
+alert("The online watching link has not been added yet.");
 
-}
-
-/* OPEN RESERVATION */
-
-function openReservation(){
-
-document.getElementById("reserveModal").style.display="block";
-
-}
-
-/* CLOSE POPUP */
-
-function closeModal(id){
-
-document.getElementById(id).style.display="none";
-
-}
-
-/* MOVIE DETAILS */
-
-function showDetails(index){
-
-const movie=movies[index];
-
-if(!movie)return;
-
-document.getElementById("detailImage").src=movie.image;
-
-document.getElementById("detailTitle").textContent=movie.title;
-
-document.getElementById("detailGenre").textContent=movie.genre;
-
-document.getElementById("detailDescription").textContent=
-movie.description;
-
-document.getElementById("detailTime").textContent=
-movie.rating
-? "RCINEMA RATING: ★ "+movie.rating
-: "STATUS: "+movie.time;
-
-const reserveButton=
-document.getElementById("detailReserveButton");
-
-reserveButton.disabled=!movie.available;
-
-reserveButton.textContent=movie.available
-?"RESERVE YOUR TICKET"
-:"NOT AVAILABLE FOR RESERVATION";
-
-reserveButton.onclick=()=>{
-if(movie.available){
-goToReservation(movie.title);
-}
-};
-
-closeModal("reserveModal");
-
-document.getElementById("detailModal").style.display="block";
-
-}
-
-/* GOOGLE FORMS TICKET RESERVATION */
-
-function goToReservation(movieTitle){
-
-const reservationLink=
-"https://docs.google.com/forms/d/e/1FAIpQLScR8M1BG-kit_A1MT-gYnIzq4stVpcAmikhpxm0_gFQu2CpvQ/viewform?usp=header";
-
-closeModal("reserveModal");
-closeModal("detailModal");
-
-window.open(reservationLink,"_blank","noopener,noreferrer");
-
-}
-
-/* REQUEST A MOVIE EMAIL */
-
-function requestMovie(){
-
-const movie=
-document.getElementById("movieRequest").value.trim();
-
-const name=
-document.getElementById("requestName").value.trim();
-
-if(!movie){
-
-alert("Please enter a movie title.");
 return;
 
 }
 
-const subject=encodeURIComponent("RCinema Movie Request");
-
-const body=encodeURIComponent(
-"Movie Requested: "+movie+
-"\nRequested by: "+(name||"Anonymous")
+window.open(
+watchOnlineLink,
+"_blank",
+"noopener,noreferrer"
 );
 
-window.location.href=
-"mailto:gabonjr4@gmail.com?subject="+subject+
-"&body="+body;
-
 }
 
-/* CLOSE MODAL OUTSIDE */
+/* =========================
+   OPEN RESERVATION
+========================= */
 
-window.addEventListener("click",function(event){
+function openReservation(){
 
-if(event.target.classList.contains("modal")){
+const container =
+document.getElementById("reservationOptions");
 
-event.target.style.display="none";
+container.innerHTML = "";
 
-}
+const availableMovies = movies
+.map((movie,index)=>({movie,index}))
+.filter(item=>item.movie.available);
 
-});
+if(availableMovies.length === 0){
 
-/* CLOSE MODAL WITH ESC */
+container.innerHTML =
+'<div class="empty-message">There are currently no available movie reservations.</div>';
 
-window.addEventListener("keydown",function(event){
+}else{
 
-if(event.key==="Escape"){
+availableMovies.forEach(({movie,index})=>{
 
-document.querySelectorAll(".modal").forEach(function(modal){
+const button = document.createElement("button");
 
-modal.style.display="none";
+button.className = "option";
 
-});
-
-}
-
-});
-
-</script>
-
-</body>
-</html>
+button.innerHTML =
+movie.title +
+'<small>' + movie.time + ' •
