@@ -425,7 +425,7 @@ html{scroll-behavior:auto}
 
 <div class="slides">
 <img src="Picsart_26-12-31_16-10-29-908.jpg" alt="Featured Movie 1">
-<img src="Picsart_26-12-31_17-17-33-615.jpg" alt="RCinema Announcement">
+<img src="Picsart_26-12-31_16-13-28-172.jpg" alt="RCinema Announcement">
 </div>
 
 <button class="slider-btn prev" onclick="moveSlide(-1)" aria-label="Previous banner">❮</button>
@@ -449,14 +449,14 @@ html{scroll-behavior:auto}
 
 <div class="movie-card">
 <img class="poster"
-src="b631ed97362dd37f334c4dda348f2647.jpg"
-alt="Evil Dead Burn poster">
+src="Picsart_26-12-31_16-13-28-172.jpg"
+alt="Now Showing poster">
 
 <div class="card-info">
 <span class="tag">NOW SHOWING</span>
-<h3>Evil Dead Burn</h3>
+<h3>Coming Soon</h3>
 
-<p class="schedule">START TIME: 9:30 PM</p>
+<p class="schedule">START TIME: N/A</p>
 
 <p class="muted">
 Now showing at RCinema. Get ready for a terrifying movie experience!
@@ -478,7 +478,7 @@ WATCH ONLINE
 
 <div class="movie-card">
 <img class="poster"
-src="image_here"
+src="Picsart_26-12-31_16-13-28-172.jpg"
 alt="Coming Soon poster">
 
 <div class="card-info">
@@ -697,7 +697,7 @@ onclick="closeModal('reserveModal')">×</button>
 <p class="muted">Available movie showings:</p>
 
 <button class="option" onclick="showDetails(0)">
-Evil Dead Burn — 9:30 PM
+Coming Soon — Not Available 
 </button>
 
 <button class="option" onclick="showDetails(1)" disabled>
@@ -745,11 +745,11 @@ RESERVE YOUR TICKET
 const movies = [
 
 {
-title:"Evil Dead Burn",
-genre:"Horror • Suspense",
-time:"9:30 PM",
-image:"b631ed97362dd37f334c4dda348f2647.jpg",
-description:"A terrifying horror movie experience at RCinema.",
+title:"Coming Soon",
+genre:"Not Announced",
+time:"Not Announced",
+image:"Picsart_26-12-31_16-13-28-172.jpg",
+description:"Wait for the official RCinema announcement.",
 available:true
 },
 
@@ -757,9 +757,9 @@ available:true
 title:"Coming Soon",
 genre:"Not Announced",
 time:"Not Announced",
-image:"image_here",
+image:"Picsart_26-12-31_16-13-28-172.jpg",
 description:"Wait for the official RCinema announcement.",
-available:false
+available:true
 }
 
 ];
@@ -856,7 +856,7 @@ startAutoSlide();
 function watchOnline(){
 
 const youtubeLink =
-"https://youtu.be/TnHby2cxJzs?si=4iwomaen0Rq-1j9T";
+"Youtube_Link";
 
 window.open(youtubeLink,"_blank","noopener,noreferrer");
 
