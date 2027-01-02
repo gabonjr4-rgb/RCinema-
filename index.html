@@ -470,20 +470,20 @@ aria-label="Next banner">❯</button>
 <div class="movie-card">
 
 <img class="poster"
-src="1798658457468.jpg"
-alt="Me Before You poster"
+src="Picsart_26-12-31_16-13-28-172.jpg"
+alt="Now Showing poster"
 onclick="showDetails(0)">
 
 <div class="card-info">
 
 <span class="tag">NOW SHOWING</span>
 
-<h3 onclick="showDetails(0)">Me Before You</h3>
+<h3 onclick="showDetails(0)">Evil Dead Burn | Premier Soon</h3>
 
-<p class="schedule">START TIME: 1:30 PM</p>
+<p class="schedule">START TIME: Now Announced</p>
 
 <p class="muted">
-A beautiful romantic drama now showing at RCinema.
+Wait until 8:30.
 </p>
 
 <button class="outline"
@@ -674,17 +674,17 @@ src="0561d672d676d7ffbda700ed8ae460f6.jpg"
 alt="Minecraft poster">
 <div class="card-info">
 <h3>A Minecraft Movie</h3>
-<p class="rating">★ 8.24/10</p>
+<p class="rating">★ 9.24/10</p>
 </div>
 </div>
 
 <div class="movie-card" onclick="showDetails(10)">
 <img class="poster"
-src="720ef70b4050ab83c7c1bde3451d5d72.jpg"
-alt="Glass Onion poster">
+src="1798658457468.jpg"
+alt="Me Before You poster">
 <div class="card-info">
-<h3>Glass Onion</h3>
-<p class="rating">★ 8.35/10</p>
+<h3>Me Before You</h3>
+<p class="rating">★ 9.42/10</p>
 </div>
 </div>
 
@@ -734,7 +734,7 @@ onclick="closeModal('reserveModal')">×</button>
 
 <button class="option"
 onclick="goToReservation('Me Before You')">
-Me Before You — NOW SHOWING
+There's no showing movie.
 </button>
 
 <button class="option"
@@ -783,11 +783,11 @@ RESERVE YOUR TICKET
 const movies = [
 
 {
-title:"Me Before You",
-genre:"Romance • Drama",
-time:"1:30 PM",
-image:"1798658457468.jpg",
-description:"A romantic drama about an unexpected connection that changed two lives.",
+title:"Coming Soon",
+genre:"Not Announced",
+time:"Not Announced",
+image:"Picsart_26-12-31_16-13-28-172.jpg",
+description:"Wait For Announcement.",
 available:true
 },
 
@@ -876,14 +876,13 @@ available:false
 },
 
 {
-title:"Glass Onion",
-genre:"Mystery • Crime",
+title:"Me Before You",
+genre:"Romance • Drama",
 time:"PREVIOUSLY SHOWN",
-image:"720ef70b4050ab83c7c1bde3451d5d72.jpg",
-description:"A mystery involving a group of suspects and a murder investigation.",
-rating:"8.35/10",
+image:"1798658457468.jpg",
+description:"A man and woamn loving together but theres a plot wist.",
+rating:"9.42/10",
 available:false
-}
 
 ];
 
@@ -980,7 +979,7 @@ startAutoSlide();
 function watchOnline(){
 
 const youtubeLink=
-"https://youtu.be/uEv57GJzHMw?si=Fw-duYqg4yfh-71h";
+"YouTube_Link";
 
 window.open(youtubeLink,"_blank","noopener,noreferrer");
 
